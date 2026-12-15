@@ -78,6 +78,9 @@ services:
     networks: [benchmark-net]
 
   grafana:
+    depends_on:
+      analytics:
+        condition: service_completed_successfully
     image: grafana/grafana:11.6.0
     environment:
       GF_SECURITY_ADMIN_USER: admin
@@ -91,8 +94,9 @@ services:
     networks: [benchmark-net]
 
   generator:
-    profiles: [tools]
     build: .
+    command: [bootstrap]
+    restart: 'no'
     environment:
       TRINO_HOST: trino
       ICEBERG_URI: http://iceberg-rest:8181
@@ -104,6 +108,19 @@ services:
     depends_on:
       trino:
         condition: service_started
+    networks: [benchmark-net]
+
+  analytics:
+    build: ./analytics-java/shooter-analytics
+    environment:
+      TRINO_HOST: trino
+      TRINO_PORT: '8080'
+    depends_on:
+      generator:
+        condition: service_completed_successfully
+    volumes:
+      - ./analytics-java/shooter-analytics/results:/app/results
+    restart: 'no'
     networks: [benchmark-net]
 
 volumes:
