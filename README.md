@@ -2,97 +2,95 @@
 
 Учебный проект по расчёту продуктовых метрик онлайн-шутера.
 
-## Запуск с нуля одной командой
+## Запуск готового проекта (без генерации)
 
-Нужен Docker Desktop (Linux containers / WSL2 на Windows) с Docker Compose v2. Java, Maven и Python на хосте устанавливать не требуется: они находятся в контейнерах. Для первого запуска нужен интернет. Рекомендуется 16 ГБ RAM на ПК (8–10 ГБ для Docker), 4+ CPU и 30–40 ГБ свободного места для Docker.
+Для запуска с уже заполненной базой нужен архив **shooter-lakehouse-ready.zip**, переданный вместе со ссылкой на репозиторий. Сам GitHub хранит исходный код и CSV, но не многогигабайтную базу.
 
-Скачайте репозиторий или распакуйте архив, откройте терминал в его корне:
+1. Установите Docker Desktop с Docker Compose v2 (Linux containers).
+2. Полностью распакуйте архив на диск. Внутри папки shooter-lakehouse должен находиться файл snapshot-backup/database.tar.gz.
+3. Откройте терминал в папке shooter-lakehouse и выполните:
 
 ```powershell
-git clone https://github.com/Orlovia2005/shooter-lakehouse.git
-cd shooter-lakehouse
 docker compose up -d --build
 ```
 
-Compose автоматически выполняет следующие шаги:
+Контейнер snapshot восстанавливает исходные Docker volumes minio-data и catalog-data из локального архива, затем запускаются MinIO, Iceberg REST, Trino, Prometheus и Grafana. **Генерация данных, создание таблиц и повторный расчёт метрик при обычном запуске не выполняются.** В снимок входят обе заполненные витрины и все исходные таблицы. CSV и настройки пяти дашбордов входят в ZIP отдельно.
 
-1. Запускает S3, Iceberg REST, Trino и Prometheus, создаёт bucket warehouse.
-2. Контейнер generator создаёт восемь таблиц и генерирует полный набор исходных данных: 100 000 пользователей, 90 дней с 2026-08-01, seed 42, целевой объём 10 GB (десятичные GB).
-3. Контейнер analytics запускает Java с аргументом --bootstrap: строит agg_user_daily и agg_metrics_daily, экспортирует семь CSV-файлов и выполняет проверки.
-4. После успешного завершения обоих одноразовых контейнеров запускается Grafana с пятью готовыми дашбордами.
-
-Первый запуск требует времени на скачивание образов, генерацию 10 ГБ и расчёты. Данные не скачиваются с GitHub: они воспроизводятся локально. В другом терминале можно следить за прогрессом:
+На первом запуске требуется распаковка базы и, если образов ещё нет, их скачивание/сборка. Рекомендуется 16 ГБ RAM на ПК, 8–10 ГБ для Docker и достаточное свободное место для ZIP, распакованной копии, восстановленных томов и образов (ориентир 40–50 ГБ). Данные не передаются сторонним сервисам во время восстановления.
 
 ```powershell
-docker compose logs -f generator analytics
 docker compose ps -a
+docker compose logs --tail 100 snapshot
 ```
 
-generator и analytics должны завершиться с кодом 0. Grafana должна иметь статус Up. Ctrl+C при просмотре логов не останавливает контейнеры.
+snapshot должен завершиться с кодом 0, остальные основные сервисы — запуститься. Откройте **http://127.0.0.1:3000/dashboards** (admin / lakegrafana). Исторический период графиков: 01.08–29.10.2026.
 
-Откройте **http://127.0.0.1:3000/dashboards** (логин admin, пароль lakegrafana). Дашборды используют исторический диапазон 01.08–29.10.2026, а не текущие календарные даты.
+## Создание архива на компьютере автора
+
+В рабочем репозитории с уже заполненными исходными и агрегированными таблицами:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\make-delivery.ps1
+```
+
+Скрипт остановит контейнеры для согласованной копии, прочитает существующие тома только для чтения и создаст один ZIP64-архив shooter-lakehouse-ready.zip рядом с папкой проекта. В архив входят отслеживаемые Git файлы текущего HEAD, а также точный снимок S3 и каталога Iceberg. Незакоммиченные изменения, .git и локальный .env не включаются. Используются стандартные учебные настройки окружения. Перед передачей снимка убедитесь, что он содержит только предназначенные для сдачи синтетические данные.
+
+Скрипт не удаляет базу и не запускает генератор. Для возобновления работы автора:
+
+```powershell
+docker compose up -d
+```
+
+## Повторный запуск
+
+Обычный docker compose down сохраняет именованные тома. При следующем запуске snapshot обнаруживает существующий каталог и warehouse и не распаковывает данные заново. При несовместимых непустых томах или прерванном восстановлении скрипт останавливается, а не перезаписывает данные. Для новой чистой установки можно использовать другое имя проекта, например docker compose -p shooter-review up -d --build (при отсутствии конфликтов портов). Не удаляйте тома существующего проекта; команда docker compose down -v уничтожает локальные данные.
 
 ## Что реализовано
 
-- Docker Compose: S3-совместимое хранилище, Iceberg REST Catalog 1.6.0, Trino 477, Prometheus и Grafana 11.6.0.
-- DDL восьми Iceberg-таблиц: `sql/01_create_tables.sql`. Файлы Parquet, сжатие ZSTD.
-- Python-генератор связных синтетических данных: `generator/main.py`, `generator/model.py`. Запись через Iceberg REST/S3, без миллионов SQL INSERT.
-- Java 21/JDBC: `AggregationService.java` строит две витрины; `MetricsService.java` выполняет расчёты и экспорт; `ValidationService.java` проверяет данные; `TrinoService.java` выполняет SQL.
-- Семь CSV с результатами в `analytics-java/shooter-analytics/results/`.
-- Пять дашбордов: Overview, Audience, Retention, Engagement, Monetization (31 панель). JSON и автоматическая загрузка в `grafana/`.
-
-## Таблицы
+- Окружение Docker Compose: S3-совместимое хранилище, Iceberg REST Catalog, Trino 477, Prometheus, Grafana 11.6.0.
+- DDL восьми таблиц в sql/01_create_tables.sql. Файлы Parquet, сжатие ZSTD.
+- Python-генератор связанных синтетических данных: generator/main.py, generator/model.py.
+- Java 21/JDBC: AggregationService.java строит две витрины; MetricsService.java рассчитывает показатели и экспортирует CSV; ValidationService.java проверяет данные; TrinoService.java выполняет SQL.
+- Семь CSV в analytics-java/shooter-analytics/results.
+- Пять дашбордов Grafana: Overview, Audience, Retention, Engagement, Monetization (31 панель).
 
 | Таблица | Логический ключ | Назначение |
 |---|---|---|
 | dim_users | user_id | Справочник игроков |
-| fact_sessions | session_id | Игровые сессии |
-| fact_events | event_id | События клиента/сервера |
+| fact_sessions | session_id | Сессии |
+| fact_events | event_id | События |
 | fact_matches | match_id | Матчи |
-| fact_match_players | match_id, user_id | Результаты игроков в матчах |
+| fact_match_players | match_id, user_id | Участники матчей |
 | fact_payments | payment_id | Платежи и возвраты |
-| agg_user_daily | dt, user_id | Витрина игрока за активный день |
+| agg_user_daily | dt, user_id | Витрина игрока за день |
 | agg_metrics_daily | dt | Дневная витрина метрик |
 
-В ТЗ описано семь таблиц, но требуется DDL восьми; восьмая таблица — agg_metrics_daily. Iceberg не накладывает обычные PK/FK ограничения: связи формируются генератором и проверяются SQL.
+В ТЗ описано семь таблиц и требуется DDL восьми. Восьмая таблица — agg_metrics_daily. Метрики: DAU, WAU, MAU, Stickiness, New Users, Classic/Rolling Retention, Churn, вовлечённость, Revenue, Paying Share, ARPDAU, ARPPU, LTV, Conversion. SQL выполняет Trino. Grafana получает данные непосредственно из Trino, а не из CSV.
 
-Основная витрина формируется из сессий, матчей и платежей по паре dt/user_id; боты и тестовые аккаунты исключены. Метрики включают DAU, WAU, MAU, Stickiness, New Users, Classic/Rolling Retention, Churn, вовлечённость, Revenue, Paying Share, ARPDAU, ARPPU, LTV и Conversion. Расчёты SQL выполняет Trino. Grafana читает витрины и выполняет дополнительные запросы непосредственно в Trino, не из CSV.
+## Ручной запуск инструментов (не нужен для готового снимка)
 
-## Повторный запуск и остановка
-
-```powershell
-docker compose down
-docker compose up -d --build
-```
-
-Обычный down сохраняет именованные тома. При повторном запуске generator использует уже подготовленный полный набор, если находит исходные таблицы и заполненные витрины ожидаемого периода; иначе возобновляет генерацию с прежними параметрами. Несовместимые исходные данные не удаляются автоматически. Analytics повторно строит только две производные витрины и обновляет CSV; исходные таблицы не очищаются.
-
-Не выполняйте `docker compose down -v` для обычной остановки: команда удаляет локальное хранилище и каталог Iceberg. Не запускайте несколько генераторов одновременно. При прерванном первом запуске используйте ту же команду up; генератор сохраняет завершённые пакеты в snapshots.
-
-## Проверка и диагностика
+Генератор и Java-аналитика отключены по умолчанию через профиль tools. Команды ниже предназначены только для разработки и отдельного окружения; не запускайте генерацию на готовой базе.
 
 ```powershell
-docker compose ps -a
 docker compose run --rm --no-deps generator status
 docker compose exec trino trino --execute "SHOW TABLES FROM lake.shooter"
 docker compose exec trino trino --execute "SELECT * FROM lake.shooter.agg_metrics_daily ORDER BY dt DESC LIMIT 5"
-docker compose logs --tail 100 generator analytics grafana
 ```
 
-Для ручной работы после запуска доступны CLI generator init, generate, status, test. Дополнительные SQL-проверки — sql/02_smoke_checks.sql. Ручной режим Java (Main без аргументов) выполняет валидацию. Для повторного расчёта после завершения генерации:
+При необходимости вручную пересчитать витрины и выгрузить CSV в уже запущенном окружении:
 
 ```powershell
-docker compose run --rm --no-deps analytics --bootstrap
+docker compose run --rm --no-deps --build analytics --bootstrap
 ```
+
+SQL-проверки находятся в sql/02_smoke_checks.sql, исходники генератора и его тестов сохранены. Учебные пароли — в .env.example и docker-compose.yml. Порты привязаны к 127.0.0.1.
 
 | Сервис | URL |
 |---|---|
 | Grafana | http://127.0.0.1:3000 |
 | Trino | http://127.0.0.1:8080 |
-| MinIO Console | http://127.0.0.1:9001 |
+| MinIO | http://127.0.0.1:9001 |
 | Iceberg REST | http://127.0.0.1:8181/v1/config |
 | Prometheus | http://127.0.0.1:9090/targets |
 
-Учебные пароли указаны в .env.example и docker-compose.yml; порты привязаны к 127.0.0.1. Для изменения параметров скопируйте .env.example в .env до первого запуска. Эти настройки не предназначены для production.
-
-Данные первоначального проекта генерировались и анализировались локально; новый полностью автоматический сценарий Compose требует проверки на чистом окружении.
+Сценарий упаковки и восстановления должен быть проверен на отдельной чистой установке перед сдачей. Исходная база сохраняется без изменений.
