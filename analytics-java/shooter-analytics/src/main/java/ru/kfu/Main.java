@@ -7,6 +7,22 @@ public class Main {
         // Подключение к Trino
         TrinoService trino = new TrinoService();
 
+        // Автоматический запуск из Docker после заполнения исходных таблиц.
+        // Без аргументов сохраняется прежний ручной режим.
+        if (args.length == 1 && "--bootstrap".equals(args[0])) {
+            AggregationService aggregation = new AggregationService(trino);
+            aggregation.buildUserDaily();
+            aggregation.buildMetricsDaily();
+
+            MetricsService metrics = new MetricsService(trino);
+            metrics.exportAll();
+
+            ValidationService validation = new ValidationService(trino);
+            validation.validate();
+            System.out.println("Аналитика готова.");
+            return;
+        }
+
 
         // ==================================================
         // 1. ПРОВЕРКА ПОДКЛЮЧЕНИЯ И ТАБЛИЦ
