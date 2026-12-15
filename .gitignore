@@ -31,3 +31,8 @@ venv/
 .DS_Store
 Thumbs.db
 
+
+# Local database snapshot and delivery archives
+/snapshot-backup/
+/shooter-lakehouse-ready.zip
+*.zip.partial
