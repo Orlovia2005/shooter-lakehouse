@@ -161,9 +161,43 @@ def generate(args):
         print(f'Events day {d+1}: {day_bytes/1e6:.1f} MB, {batch} batches',flush=True)
     status()
 
+def bootstrap():
+    """Prepare the full default dataset without resetting existing tables."""
+    init()
+    cat = catalog()
+    source = {n: cat.load_table(('shooter', n)) for n in SOURCE}
+    raw_counts = {n: records(t) for n, t in source.items()}
+    raw_bytes = sum(file_bytes(t) for t in source.values())
+    c = wait_trino()
+    try:
+        days, first_day, last_day = execute(c, """
+            SELECT count(*), min(dt), max(dt)
+            FROM lake.shooter.agg_metrics_daily
+        """)[0]
+    finally:
+        c.close()
+    # Preserve an already prepared full dataset (including compacted files).
+    if (all(v > 0 for v in raw_counts.values())
+            and raw_counts['dim_users'] == 100000
+            and raw_bytes >= 9_900_000_000
+            and days == 90
+            and str(first_day) == '2026-08-01'
+            and str(last_day) == '2026-10-29'
+            and records(cat.load_table(('shooter', 'agg_user_daily'))) > 0):
+        print('Existing full dataset found; reusing source tables.', flush=True)
+        status()
+        return
+    # Same deterministic parameters as generate. On interrupted first boot,
+    # committed batches are reused. Incompatible existing data is rejected
+    # by Writer; no automatic reset or deletion is performed.
+    generate(argparse.Namespace(
+        target_gb=10.0, users=100000, days=90, start_date='2026-08-01',
+        seed=42, event_batch=250000, resume=True
+    ))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
-    sub.add_parser('init'); sub.add_parser('status'); sub.add_parser('test')
+    sub.add_parser('init'); sub.add_parser('status'); sub.add_parser('test'); sub.add_parser('bootstrap')
     reset_p=sub.add_parser('reset'); reset_p.add_argument('--yes',action='store_true')
     for cmd in ['generate','demo']:
         q=sub.add_parser(cmd); small=cmd=='demo'
@@ -173,7 +207,8 @@ def main():
         q.add_argument('--start-date',default='2026-08-01'); q.add_argument('--seed',type=int,default=42)
         q.add_argument('--event-batch',type=int,default=250000); q.add_argument('--resume',action='store_true')
     args=p.parse_args()
-    if args.cmd=='init': init()
+    if args.cmd=='bootstrap': bootstrap()
+    elif args.cmd=='init': init()
     elif args.cmd=='status': status()
     elif args.cmd=='reset': reset(args.yes)
     elif args.cmd=='test':
