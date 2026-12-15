@@ -7,7 +7,9 @@ import java.sql.*;
 public class TrinoService {
 
     private final String url =
-            "jdbc:trino://localhost:8080/lake/shooter";
+            "jdbc:trino://" + System.getenv().getOrDefault("TRINO_HOST", "localhost")
+                    + ":" + System.getenv().getOrDefault("TRINO_PORT", "8080")
+                    + "/lake/shooter";
 
     public Connection connect() throws SQLException {
         return DriverManager.getConnection(url, "admin", null);
