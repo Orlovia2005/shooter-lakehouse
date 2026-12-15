@@ -1,0 +1,523 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Empty cells mean that the cohort has not reached that age.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D1"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 10
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 20
+                    },
+                    {
+                      "color": "green",
+                      "value": 35
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D3"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 10
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 20
+                    },
+                    {
+                      "color": "green",
+                      "value": 35
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D7"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 10
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 20
+                    },
+                    {
+                      "color": "green",
+                      "value": 35
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D14"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 10
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 20
+                    },
+                    {
+                      "color": "green",
+                      "value": 35
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "D30"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 10
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 20
+                    },
+                    {
+                      "color": "green",
+                      "value": 35
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 1,
+          "rawSQL": "\n\n        WITH bounds AS (\n            SELECT MAX(dt) AS last_day\n            FROM lake.shooter.agg_user_daily\n        ),\n\n        users AS (\n            SELECT\n                user_id,\n                CAST(registered_at AS DATE) AS cohort_date\n            FROM lake.shooter.dim_users\n            WHERE is_bot = false\n                AND is_test = false\n        ),\n\n        activity AS (\n            SELECT\n                u.user_id,\n                u.cohort_date,\n\n                ARRAY_AGG(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) FILTER (\n                    WHERE a.dt IS NOT NULL\n                ) AS active_days,\n\n                MAX(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) AS last_active_30\n\n            FROM users u\n\n            LEFT JOIN lake.shooter.agg_user_daily a\n                ON u.user_id = a.user_id\n                AND a.dt >= u.cohort_date\n                AND a.dt <= date_add(\n                    'day', 30, u.cohort_date\n                )\n\n            GROUP BY u.user_id, u.cohort_date\n        ),\n\n        retention AS (\n            SELECT\n                a.cohort_date,\n                n,\n\n                COUNT(*) AS cohort_size,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        contains(a.active_days, n)\n                    ) AS DOUBLE\n                ) / COUNT(*) AS classic,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        COALESCE(a.last_active_30, -1) < n\n                    ) AS DOUBLE\n                ) / COUNT(*) AS churn_30\n\n            FROM activity a\n\n            CROSS JOIN UNNEST(\n                sequence(1, 30)\n            ) AS t(n)\n\n            CROSS JOIN bounds b\n\n            WHERE date_add(\n                'day', n, a.cohort_date\n            ) <= b.last_day\n\n            GROUP BY a.cohort_date, n\n        )\n    \n            SELECT\n                CAST(cohort_date AS VARCHAR) AS \"Cohort\",\n\n                MAX(cohort_size) AS \"Players\",\n\n                MAX(classic)\n                    FILTER (WHERE n = 1) AS \"D1\",\n\n                MAX(classic)\n                    FILTER (WHERE n = 3) AS \"D3\",\n\n                MAX(classic)\n                    FILTER (WHERE n = 7) AS \"D7\",\n\n                MAX(classic)\n                    FILTER (WHERE n = 14) AS \"D14\",\n\n                MAX(classic)\n                    FILTER (WHERE n = 30) AS \"D30\"\n\n            FROM retention\n            GROUP BY cohort_date\n            ORDER BY cohort_date DESC\n        ",
+          "refId": "A"
+        }
+      ],
+      "title": "Classic Retention — Cohort Heatmap",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "\n\n        WITH bounds AS (\n            SELECT MAX(dt) AS last_day\n            FROM lake.shooter.agg_user_daily\n        ),\n\n        users AS (\n            SELECT\n                user_id,\n                CAST(registered_at AS DATE) AS cohort_date\n            FROM lake.shooter.dim_users\n            WHERE is_bot = false\n                AND is_test = false\n        ),\n\n        activity AS (\n            SELECT\n                u.user_id,\n                u.cohort_date,\n\n                ARRAY_AGG(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) FILTER (\n                    WHERE a.dt IS NOT NULL\n                ) AS active_days,\n\n                MAX(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) AS last_active_30\n\n            FROM users u\n\n            LEFT JOIN lake.shooter.agg_user_daily a\n                ON u.user_id = a.user_id\n                AND a.dt >= u.cohort_date\n                AND a.dt <= date_add(\n                    'day', 30, u.cohort_date\n                )\n\n            GROUP BY u.user_id, u.cohort_date\n        ),\n\n        retention AS (\n            SELECT\n                a.cohort_date,\n                n,\n\n                COUNT(*) AS cohort_size,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        contains(a.active_days, n)\n                    ) AS DOUBLE\n                ) / COUNT(*) AS classic,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        COALESCE(a.last_active_30, -1) < n\n                    ) AS DOUBLE\n                ) / COUNT(*) AS churn_30\n\n            FROM activity a\n\n            CROSS JOIN UNNEST(\n                sequence(1, 30)\n            ) AS t(n)\n\n            CROSS JOIN bounds b\n\n            WHERE date_add(\n                'day', n, a.cohort_date\n            ) <= b.last_day\n\n            GROUP BY a.cohort_date, n\n        )\n    \n                SELECT\n                    CAST(cohort_date AS TIMESTAMP) AS time,\n\n                    MAX(classic)\n                        FILTER (WHERE n = 1) AS \"D1\",\n\n                    MAX(classic)\n                        FILTER (WHERE n = 7) AS \"D7\",\n\n                    MAX(classic)\n                        FILTER (WHERE n = 30) AS \"D30\"\n\n                FROM retention\n                GROUP BY cohort_date\n                ORDER BY cohort_date\n            ",
+          "refId": "A"
+        }
+      ],
+      "title": "Classic Retention — D1 / D7 / D30",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "pointSize": {
+              "fixed": 4
+            },
+            "show": "lines"
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Day"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "mapping": "auto",
+        "series": [
+          {
+            "x": {
+              "matcher": {
+                "id": "byName",
+                "options": "Day"
+              }
+            }
+          }
+        ],
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 1,
+          "rawSQL": "\n\n        WITH bounds AS (\n            SELECT MAX(dt) AS last_day\n            FROM lake.shooter.agg_user_daily\n        ),\n\n        users AS (\n            SELECT\n                user_id,\n                CAST(registered_at AS DATE) AS cohort_date\n            FROM lake.shooter.dim_users\n            WHERE is_bot = false\n                AND is_test = false\n        ),\n\n        activity AS (\n            SELECT\n                u.user_id,\n                u.cohort_date,\n\n                ARRAY_AGG(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) FILTER (\n                    WHERE a.dt IS NOT NULL\n                ) AS active_days,\n\n                MAX(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) AS last_active_30\n\n            FROM users u\n\n            LEFT JOIN lake.shooter.agg_user_daily a\n                ON u.user_id = a.user_id\n                AND a.dt >= u.cohort_date\n                AND a.dt <= date_add(\n                    'day', 30, u.cohort_date\n                )\n\n            GROUP BY u.user_id, u.cohort_date\n        ),\n\n        retention AS (\n            SELECT\n                a.cohort_date,\n                n,\n\n                COUNT(*) AS cohort_size,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        contains(a.active_days, n)\n                    ) AS DOUBLE\n                ) / COUNT(*) AS classic,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        COALESCE(a.last_active_30, -1) < n\n                    ) AS DOUBLE\n                ) / COUNT(*) AS churn_30\n\n            FROM activity a\n\n            CROSS JOIN UNNEST(\n                sequence(1, 30)\n            ) AS t(n)\n\n            CROSS JOIN bounds b\n\n            WHERE date_add(\n                'day', n, a.cohort_date\n            ) <= b.last_day\n\n            GROUP BY a.cohort_date, n\n        )\n    \n                SELECT\n                    n AS \"Day\",\n                    \n            MAX(classic) FILTER (\n                WHERE cohort_date = DATE '2026-08-15'\n            ) AS \"2026-08-15\"\n        ,\n            MAX(classic) FILTER (\n                WHERE cohort_date = DATE '2026-09-01'\n            ) AS \"2026-09-01\"\n        ,\n            MAX(classic) FILTER (\n                WHERE cohort_date = DATE '2026-09-29'\n            ) AS \"2026-09-29\"\n        \n                FROM retention\n                GROUP BY n\n                ORDER BY n\n            ",
+          "refId": "A"
+        }
+      ],
+      "title": "Classic Retention — Life Cycle",
+      "type": "xychart"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Rolling Churn measured at the same cohort age: D30.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "\n\n        WITH bounds AS (\n            SELECT MAX(dt) AS last_day\n            FROM lake.shooter.agg_user_daily\n        ),\n\n        users AS (\n            SELECT\n                user_id,\n                CAST(registered_at AS DATE) AS cohort_date\n            FROM lake.shooter.dim_users\n            WHERE is_bot = false\n                AND is_test = false\n        ),\n\n        activity AS (\n            SELECT\n                u.user_id,\n                u.cohort_date,\n\n                ARRAY_AGG(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) FILTER (\n                    WHERE a.dt IS NOT NULL\n                ) AS active_days,\n\n                MAX(\n                    date_diff('day', u.cohort_date, a.dt)\n                ) AS last_active_30\n\n            FROM users u\n\n            LEFT JOIN lake.shooter.agg_user_daily a\n                ON u.user_id = a.user_id\n                AND a.dt >= u.cohort_date\n                AND a.dt <= date_add(\n                    'day', 30, u.cohort_date\n                )\n\n            GROUP BY u.user_id, u.cohort_date\n        ),\n\n        retention AS (\n            SELECT\n                a.cohort_date,\n                n,\n\n                COUNT(*) AS cohort_size,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        contains(a.active_days, n)\n                    ) AS DOUBLE\n                ) / COUNT(*) AS classic,\n\n                100.0 * CAST(\n                    COUNT_IF(\n                        COALESCE(a.last_active_30, -1) < n\n                    ) AS DOUBLE\n                ) / COUNT(*) AS churn_30\n\n            FROM activity a\n\n            CROSS JOIN UNNEST(\n                sequence(1, 30)\n            ) AS t(n)\n\n            CROSS JOIN bounds b\n\n            WHERE date_add(\n                'day', n, a.cohort_date\n            ) <= b.last_day\n\n            GROUP BY a.cohort_date, n\n        )\n    \n                SELECT\n                    CAST(r.cohort_date AS TIMESTAMP) AS time,\n\n                    MAX(churn_30)\n                        FILTER (WHERE n = 1) AS \"D1\",\n\n                    MAX(churn_30)\n                        FILTER (WHERE n = 7) AS \"D7\",\n\n                    MAX(churn_30)\n                        FILTER (WHERE n = 14) AS \"D14\"\n\n                FROM retention r\n                CROSS JOIN bounds b\n\n                WHERE date_add(\n                    'day', 30, r.cohort_date\n                ) <= b.last_day\n\n                GROUP BY r.cohort_date\n                ORDER BY r.cohort_date\n            ",
+          "refId": "A"
+        }
+      ],
+      "title": "Rolling Churn — Equal Cohort Age",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": [
+    "shooter",
+    "analytics",
+    "lakehouse"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "2026-08-01T00:00:00Z",
+    "to": "2026-10-29T23:59:59Z"
+  },
+  "timezone": "utc",
+  "title": "Shooter — Retention",
+  "uid": "shooter-retention",
+  "version": 0
+}

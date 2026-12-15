@@ -1,0 +1,33 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.parquet
+
+# Java
+target/
+*.class
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment
+.env
+.env.local
+
+# Generated data
+*.parquet
+*.avro
+*.db
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+

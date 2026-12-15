@@ -1,0 +1,308 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                sessions_per_dau AS \"Sessions\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "Sessions per DAU",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "m"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                avg_session_length / 60.0 AS \"Minutes\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "Average Session Length",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "purple",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "m"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                playtime_per_dau / 60.0 AS \"Minutes\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "Playtime per DAU",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "orange",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                matches_per_dau AS \"Matches\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "Matches per DAU",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 18
+      },
+      "id": 5,
+      "options": {
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "legend": {
+          "showLegend": false
+        },
+        "orientation": "vertical",
+        "showValue": "always",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single"
+        },
+        "xField": "Playtime"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 1,
+          "rawSQL": "WITH buckets AS (\n                SELECT\n                    CASE\n                        WHEN playtime_sec < 300 THEN 1\n                        WHEN playtime_sec < 900 THEN 2\n                        WHEN playtime_sec < 1800 THEN 3\n                        WHEN playtime_sec < 3600 THEN 4\n                        WHEN playtime_sec < 7200 THEN 5\n                        ELSE 6\n                    END AS bucket\n\n                FROM lake.shooter.agg_user_daily\n\n                WHERE dt = (\n                    SELECT MAX(dt)\n                    FROM lake.shooter.agg_user_daily\n                )\n            ),\n\n            counts AS (\n                SELECT bucket, COUNT(*) AS players\n                FROM buckets\n                GROUP BY bucket\n            )\n\n            SELECT\n                CASE n\n                    WHEN 1 THEN '0-5 min'\n                    WHEN 2 THEN '5-15 min'\n                    WHEN 3 THEN '15-30 min'\n                    WHEN 4 THEN '30-60 min'\n                    WHEN 5 THEN '1-2 hours'\n                    ELSE '2+ hours'\n                END AS \"Playtime\",\n\n                COALESCE(c.players, 0) AS \"Players\"\n\n            FROM UNNEST(sequence(1, 6)) AS t(n)\n\n            LEFT JOIN counts c\n                ON c.bucket = n\n\n            ORDER BY n",
+          "refId": "A"
+        }
+      ],
+      "title": "Playtime Distribution — Latest Day",
+      "type": "barchart"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": [
+    "shooter",
+    "analytics",
+    "lakehouse"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "2026-08-01T00:00:00Z",
+    "to": "2026-10-29T23:59:59Z"
+  },
+  "timezone": "utc",
+  "title": "Shooter — Engagement",
+  "uid": "shooter-engagement",
+  "version": 0
+}

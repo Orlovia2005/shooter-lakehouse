@@ -1,0 +1,439 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                CAST(revenue AS DOUBLE) AS \"Revenue\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "Daily Revenue",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                arpdau AS \"ARPDAU\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "ARPDAU",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "purple",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                paying_share AS \"Paying Share\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "Paying Share",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "orange",
+            "mode": "fixed"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "showPoints": "never",
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 0,
+          "rawSQL": "SELECT\n                CAST(dt AS TIMESTAMP) AS time,\n                arppu AS \"ARPPU\"\n             FROM lake.shooter.agg_metrics_daily\n             ORDER BY dt ASC",
+          "refId": "A"
+        }
+      ],
+      "title": "ARPPU",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "description": "Day 1 includes registration day D0. Day 30 includes D0-D29.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "pointSize": {
+              "fixed": 4
+            },
+            "show": "lines"
+          },
+          "unit": "currencyUSD"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Day"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "id": 5,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "mapping": "auto",
+        "series": [
+          {
+            "x": {
+              "matcher": {
+                "id": "byName",
+                "options": "Day"
+              }
+            }
+          }
+        ],
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 1,
+          "rawSQL": "\n\n        WITH bounds AS (\n            SELECT MAX(dt) AS last_day\n            FROM lake.shooter.agg_user_daily\n        ),\n\n        users AS (\n            SELECT\n                user_id,\n                registered_at,\n                CAST(registered_at AS DATE) AS cohort_date\n\n            FROM lake.shooter.dim_users\n            WHERE is_bot = false\n                AND is_test = false\n        ),\n\n        cohorts AS (\n            SELECT\n                cohort_date,\n                COUNT(*) AS cohort_size\n\n            FROM users\n            GROUP BY cohort_date\n        ),\n\n        payments AS (\n            SELECT\n                u.cohort_date,\n                u.user_id,\n\n                date_diff(\n                    'day',\n                    u.cohort_date,\n                    CAST(p.paid_at AS DATE)\n                ) AS age,\n\n                CASE\n                    WHEN p.is_refunded = false\n                        THEN p.amount_usd\n                    ELSE 0\n                END AS revenue\n\n            FROM lake.shooter.fact_payments p\n\n            JOIN users u\n                ON p.user_id = u.user_id\n\n            CROSS JOIN bounds b\n\n            WHERE p.paid_at >= u.registered_at\n\n                AND CAST(p.paid_at AS DATE)\n                    <= b.last_day\n\n                AND date_diff(\n                    'day',\n                    u.cohort_date,\n                    CAST(p.paid_at AS DATE)\n                ) < 30\n        ),\n\n        periods AS (\n            SELECT\n                c.cohort_date,\n                c.cohort_size,\n                n\n\n            FROM cohorts c\n\n            CROSS JOIN UNNEST(\n                sequence(1, 30)\n            ) AS t(n)\n\n            CROSS JOIN bounds b\n\n            WHERE date_add(\n                'day', n - 1, c.cohort_date\n            ) <= b.last_day\n        ),\n\n        totals AS (\n            SELECT\n                c.cohort_date,\n                c.cohort_size,\n                c.n,\n\n                COUNT(DISTINCT p.user_id) AS payers,\n\n                COALESCE(SUM(p.revenue), 0) AS revenue\n\n            FROM periods c\n\n            LEFT JOIN payments p\n                ON p.cohort_date = c.cohort_date\n                AND p.age < c.n\n\n            GROUP BY\n                c.cohort_date,\n                c.cohort_size,\n                c.n\n        ),\n\n        ltv AS (\n            SELECT\n                cohort_date,\n                cohort_size,\n                n,\n\n                CAST(revenue AS DOUBLE)\n                    / cohort_size AS ltv,\n\n                100.0 * CAST(payers AS DOUBLE)\n                    / cohort_size AS conversion,\n\n                CAST(revenue AS DOUBLE)\n                    / NULLIF(payers, 0) AS arppu\n\n            FROM totals\n        )\n    \n                SELECT\n                    n AS \"Day\",\n                    \n            MAX(ltv) FILTER (\n                WHERE cohort_date = DATE '2026-08-15'\n            ) AS \"2026-08-15\"\n        ,\n            MAX(ltv) FILTER (\n                WHERE cohort_date = DATE '2026-09-01'\n            ) AS \"2026-09-01\"\n        ,\n            MAX(ltv) FILTER (\n                WHERE cohort_date = DATE '2026-09-29'\n            ) AS \"2026-09-29\"\n        \n\n                FROM ltv\n                GROUP BY n\n                ORDER BY n\n            ",
+          "refId": "A"
+        }
+      ],
+      "title": "Cumulative LTV — Cohort Life Cycle",
+      "type": "xychart"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LTV7"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LTV30"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ARPPU30"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Conversion30"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 32
+      },
+      "id": 6,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "trino"
+          },
+          "format": 1,
+          "rawSQL": "\n\n        WITH bounds AS (\n            SELECT MAX(dt) AS last_day\n            FROM lake.shooter.agg_user_daily\n        ),\n\n        users AS (\n            SELECT\n                user_id,\n                registered_at,\n                CAST(registered_at AS DATE) AS cohort_date\n\n            FROM lake.shooter.dim_users\n            WHERE is_bot = false\n                AND is_test = false\n        ),\n\n        cohorts AS (\n            SELECT\n                cohort_date,\n                COUNT(*) AS cohort_size\n\n            FROM users\n            GROUP BY cohort_date\n        ),\n\n        payments AS (\n            SELECT\n                u.cohort_date,\n                u.user_id,\n\n                date_diff(\n                    'day',\n                    u.cohort_date,\n                    CAST(p.paid_at AS DATE)\n                ) AS age,\n\n                CASE\n                    WHEN p.is_refunded = false\n                        THEN p.amount_usd\n                    ELSE 0\n                END AS revenue\n\n            FROM lake.shooter.fact_payments p\n\n            JOIN users u\n                ON p.user_id = u.user_id\n\n            CROSS JOIN bounds b\n\n            WHERE p.paid_at >= u.registered_at\n\n                AND CAST(p.paid_at AS DATE)\n                    <= b.last_day\n\n                AND date_diff(\n                    'day',\n                    u.cohort_date,\n                    CAST(p.paid_at AS DATE)\n                ) < 30\n        ),\n\n        periods AS (\n            SELECT\n                c.cohort_date,\n                c.cohort_size,\n                n\n\n            FROM cohorts c\n\n            CROSS JOIN UNNEST(\n                sequence(1, 30)\n            ) AS t(n)\n\n            CROSS JOIN bounds b\n\n            WHERE date_add(\n                'day', n - 1, c.cohort_date\n            ) <= b.last_day\n        ),\n\n        totals AS (\n            SELECT\n                c.cohort_date,\n                c.cohort_size,\n                c.n,\n\n                COUNT(DISTINCT p.user_id) AS payers,\n\n                COALESCE(SUM(p.revenue), 0) AS revenue\n\n            FROM periods c\n\n            LEFT JOIN payments p\n                ON p.cohort_date = c.cohort_date\n                AND p.age < c.n\n\n            GROUP BY\n                c.cohort_date,\n                c.cohort_size,\n                c.n\n        ),\n\n        ltv AS (\n            SELECT\n                cohort_date,\n                cohort_size,\n                n,\n\n                CAST(revenue AS DOUBLE)\n                    / cohort_size AS ltv,\n\n                100.0 * CAST(payers AS DOUBLE)\n                    / cohort_size AS conversion,\n\n                CAST(revenue AS DOUBLE)\n                    / NULLIF(payers, 0) AS arppu\n\n            FROM totals\n        )\n    \n                SELECT\n                    CAST(cohort_date AS VARCHAR) AS \"Cohort\",\n\n                    MAX(cohort_size) AS \"Players\",\n\n                    MAX(ltv)\n                        FILTER (WHERE n = 7) AS \"LTV7\",\n\n                    MAX(ltv)\n                        FILTER (WHERE n = 30) AS \"LTV30\",\n\n                    MAX(conversion)\n                        FILTER (WHERE n = 30)\n                        AS \"Conversion30\",\n\n                    MAX(arppu)\n                        FILTER (WHERE n = 30)\n                        AS \"ARPPU30\"\n\n                FROM ltv\n\n                GROUP BY cohort_date\n\n                HAVING COUNT_IF(n = 30) > 0\n\n                ORDER BY cohort_date DESC\n            ",
+          "refId": "A"
+        }
+      ],
+      "title": "Cohort Monetization — LTV and Conversion",
+      "type": "table"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 41,
+  "tags": [
+    "shooter",
+    "analytics",
+    "lakehouse"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "2026-08-01T00:00:00Z",
+    "to": "2026-10-29T23:59:59Z"
+  },
+  "timezone": "utc",
+  "title": "Shooter — Monetization",
+  "uid": "shooter-monetization",
+  "version": 0
+}

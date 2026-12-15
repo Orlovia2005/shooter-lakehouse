@@ -1,0 +1,50 @@
+services:
+  # =============================================================================
+  # Storage
+  # =============================================================================
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+   
+
+  # Iceberg REST Catalog (tabulario/iceberg-rest)
+  iceberg-rest:
+    image: tabulario/iceberg-rest:1.6.0
+    container_name: iceberg-rest
+   
+
+  # =============================================================================
+  # Trino (Query Engine)
+  # =============================================================================
+  trino:
+    image: trinodb/trino:latest
+    container_name: trino
+  
+
+  # =============================================================================
+  # Monitoring
+  # =============================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    
+
+volumes:
+  minio-data:
+
+
+networks:
+  benchmark-net:
+    driver: bridge

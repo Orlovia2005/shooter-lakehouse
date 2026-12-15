@@ -1,0 +1,117 @@
+name: shooter-lakehouse
+services:
+  minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-lakeadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-lakepassword}
+      MINIO_PROMETHEUS_AUTH_TYPE: public
+    ports:
+      - '127.0.0.1:9000:9000'
+      - '127.0.0.1:9001:9001'
+    volumes: [minio-data:/data]
+    healthcheck:
+      test: [CMD, silo, healthcheck, ready]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [benchmark-net]
+
+  minio-init:
+    image: docker.io/pgsty/mc:RELEASE.2026-11-12T00-00-00Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-lakeadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-lakepassword}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing local/warehouse
+    networks: [benchmark-net]
+
+  iceberg-rest:
+    build: ./iceberg-rest
+    image: shooter-iceberg-rest:1.6.0
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_USER:-lakeadmin}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-lakepassword}
+      AWS_REGION: us-east-1
+      CATALOG_WAREHOUSE: s3://warehouse/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://minio:9000
+      CATALOG_S3_PATH__STYLE__ACCESS: 'true'
+      CATALOG_URI: jdbc:sqlite:/catalog/iceberg.db
+    ports: ['127.0.0.1:8181:8181']
+    volumes: [catalog-data:/catalog]
+    networks: [benchmark-net]
+
+  trino:
+    image: trinodb/trino:477
+    depends_on:
+      iceberg-rest:
+        condition: service_started
+    environment:
+      MINIO_USER: ${MINIO_USER:-lakeadmin}
+      MINIO_PASSWORD: ${MINIO_PASSWORD:-lakepassword}
+    ports: ['127.0.0.1:8080:8080']
+    volumes:
+      - ./trino/catalog/lake.properties:/etc/trino/catalog/lake.properties:ro
+      - ./trino/config.properties:/etc/trino/config.properties:ro
+      - ./trino/jvm.config:/etc/trino/jvm.config:ro
+      - trino-data:/data/trino
+    networks: [benchmark-net]
+
+  prometheus:
+    image: prom/prometheus:v3.3.0
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus, --storage.tsdb.retention.time=7d]
+    ports: ['127.0.0.1:9090:9090']
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks: [benchmark-net]
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-lakegrafana}
+      GF_INSTALL_PLUGINS: "trino-datasource 1.0.11"
+    ports: ['127.0.0.1:3000:3000']
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+    networks: [benchmark-net]
+
+  generator:
+    profiles: [tools]
+    build: .
+    environment:
+      TRINO_HOST: trino
+      ICEBERG_URI: http://iceberg-rest:8181
+      S3_ENDPOINT: http://minio:9000
+      MINIO_USER: ${MINIO_USER:-lakeadmin}
+      MINIO_PASSWORD: ${MINIO_PASSWORD:-lakepassword}
+      AWS_REGION: us-east-1
+      PYTHONUNBUFFERED: '1'
+    depends_on:
+      trino:
+        condition: service_started
+    networks: [benchmark-net]
+
+volumes:
+  minio-data:
+  catalog-data:
+  trino-data:
+  prometheus-data:
+  grafana-data:
+networks:
+  benchmark-net:
+    driver: bridge
