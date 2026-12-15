@@ -55,6 +55,9 @@ public class ValidationService {
         System.out.println("Проверка завершена");
         System.out.println("Успешно: " + passed);
         System.out.println("Ошибок: " + failed);
+        if (failed > 0) {
+            throw new SQLException("Data validation failed: " + failed);
+        }
     }
     private void validateSourceData() throws SQLException {
 
